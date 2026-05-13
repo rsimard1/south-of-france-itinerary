@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South of France — June 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --warm-white: #FEFCF8;
+    --charcoal: #1C1C1A;
+    --muted: #6B6760;
+    --faint: #C8C3BB;
+    --accent: #8B6F47;
+    --accent-light: #D4B896;
+    --blue: #3B5F8A;
+    --green: #3A6B52;
+    --red: #8B3A3A;
+    --red-light: #F2E8E8;
+    --amber-light: #F5EDDF;
+    --green-light: #E8F0EB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--charcoal);
+    padding: 60px 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 80% 20%, rgba(139,111,71,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(59,95,138,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: #F7F3EC;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero-title em { font-style: italic; color: var(--accent-light); }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(247,243,236,0.5);
+    letter-spacing: 0.03em;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 0.5px solid rgba(247,243,236,0.12);
+    flex-wrap: wrap;
+  }
+  .hero-stat { }
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,243,236,0.35);
+    margin-bottom: 4px;
+  }
+  .hero-stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(247,243,236,0.8);
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(247,243,236,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--faint);
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    padding: 0 48px;
+  }
+  .nav-btn {
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--charcoal); }
+  .nav-btn.active { color: var(--charcoal); border-bottom-color: var(--accent); font-weight: 500; }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 48px 48px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 0.5px solid var(--faint);
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* DAY CARDS */
+  .day { margin-bottom: 32px; }
+  .day-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .day-date {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .day-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .day-name em { font-style: italic; color: var(--accent); }
+
+  .day-body {
+    background: var(--warm-white);
+    border: 0.5px solid var(--faint);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+
+  /* ITEMS */
+  .items { display: flex; flex-direction: column; gap: 0; }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid rgba(200,195,187,0.4);
+  }
+  .item:last-child { border-bottom: none; padding-bottom: 0; }
+  .item:first-child { padding-top: 0; }
+  .item-icon { font-size: 14px; min-width: 20px; margin-top: 2px; }
+  .item-text { font-size: 14px; line-height: 1.6; color: var(--charcoal); flex: 1; }
+  .item-text strong { font-weight: 500; }
+  .item-text em { color: var(--muted); font-style: normal; font-size: 13px; }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-urgent { background: var(--red-light); color: var(--red); }
+  .badge-note { background: var(--amber-light); color: #7A5C1E; }
+  .badge-tip { background: var(--green-light); color: var(--green); }
+  .badge-booked { background: #E8F0EB; color: #2E6644; }
+
+  /* DIVIDER */
+  .inner-divider {
+    border: none;
+    border-top: 0.5px solid var(--faint);
+    margin: 18px 0 14px;
+  }
+  .inner-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* RESTAURANT CARDS */
+  .rests { display: flex; flex-direction: column; gap: 8px; }
+  .rest {
+    background: var(--cream);
+    border: 0.5px solid var(--faint);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .rest-body { flex: 1; }
+  .rest-name { font-size: 13px; font-weight: 500; color: var(--charcoal); margin-bottom: 2px; }
+  .rest-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* BOOKING SECTION */
+  .booking-tier { margin-bottom: 28px; }
+  .booking-tier-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--faint);
+  }
+  .tier-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tier-title {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .checklist { display: flex; flex-direction: column; gap: 0; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 0.5px solid rgba(200,195,187,0.35);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--faint);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-box.checked {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+  }
+  .check-box.checked::after {
+    content: '';
+    width: 8px;
+    height: 5px;
+    border-left: 1.5px solid white;
+    border-bottom: 1.5px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+  .check-text { font-size: 13px; line-height: 1.6; flex: 1; }
+  .check-text strong { font-weight: 500; }
+  .check-text.done { text-decoration: line-through; color: var(--muted); }
+
+  /* PRINT */
+  @media print {
+    .nav { display: none; }
+    .section { display: block !important; }
+    .main { padding: 24px; }
+    .hero { padding: 40px; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 40px 24px 36px; }
+    .hero-title { font-size: 36px; }
+    .nav { padding: 0 16px; overflow-x: auto; }
+    .main { padding: 32px 20px 60px; }
+    .day-body { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Trip Itinerary</div>
+  <div class="hero-title">South of <em>France</em></div>
+  <div class="hero-sub">Ryan · Annie · Matt · Allie &nbsp;·&nbsp; June 12–21, 2025</div>
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <div class="hero-stat-label">First stop</div>
+      <div class="hero-stat-value">Menton</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-label">Second stop</div>
+      <div class="hero-stat-value">Hyères</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-label">Occasion</div>
+      <div class="hero-stat-value">Olivia's Wedding</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-label">Venue</div>
+      <div class="hero-stat-value">Château Carquiranne</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('menton', this)">Menton</button>
+  <button class="nav-btn" onclick="showSection('transit', this)">Transit</button>
+  <button class="nav-btn" onclick="showSection('hyeres', this)">Hyères</button>
+  <button class="nav-btn" onclick="showSection('booking', this)">Booking Checklist</button>
+</nav>
+
+<div class="main">
+
+  <!-- MENTON -->
+  <div id="menton" class="section active">
+    <div class="section-header">
+      <div class="section-eyebrow">June 13–16</div>
+      <div class="section-title">Menton, <em>Côte d'Azur</em></div>
+      <div class="section-desc">Four nights at Villa Genesis · Franco-Italian border town, old town, beaches, day trips east and west</div>
+    </div>
+
+    <!-- SAT JUN 13 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--blue)"></div>
+        <div class="day-date">Saturday, June 13</div>
+      </div>
+      <div class="day-name">Arrival <em>& first look</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">✈️</span><div class="item-text">Land Nice (NCE) ~8:10am after overnight flight. Pick up rental car, drive to Menton (~45 min).</div></div>
+          <div class="item"><span class="item-icon">🏨</span><div class="item-text"><strong>Villa Genesis</strong> — 7 Ave de la Madone, Menton. Check-in officially 3pm — request early check-in in advance. Confirmation #H-86QPXRXRRKB5. <span class="badge badge-note">Request early check-in</span></div></div>
+          <div class="item"><span class="item-icon">🏘️</span><div class="item-text"><strong>Explore Old Town Menton (Vieille Ville)</strong> — wander the narrow baroque lanes, colorful facades, and the market square around Basilique Saint-Michel Archange. One of the best-preserved old towns on the Riviera.</div></div>
+          <div class="item"><span class="item-icon">🌊</span><div class="item-text">Stroll down to Promenade du Soleil and the Garavan harbour to get oriented and shake off the flight.</div></div>
+          <div class="item"><span class="item-icon">☀️</span><div class="item-text"><em>Plenty of down time built in — this is an arrival day. Rest, unwind, and ease into the trip.</em></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Dinner — confirmed reservation</div>
+        <div class="rests">
+          <div class="rest"><span>⭐</span><div class="rest-body"><div class="rest-name">Mirazur &nbsp;<span class="badge badge-booked">Booked · 7:45pm</span></div><div class="rest-desc">Chef Mauro Colagreco — 3 Michelin stars, formerly #1 restaurant in the world. Garden-to-table tasting menu with riviera views. <strong>15-day cancellation policy.</strong> 30 Avenue Aristide-Briand, Menton.</div></div></div>
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">JR Bistronomie &nbsp;<span class="badge badge-booked">Booked · 7:30pm</span></div><div class="rest-desc">Backup reservation. Fine dining quality without the Michelin price tag — contemporary cuisine, strong local following. 11 Rue Trenca, Menton.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Backup dinner options</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Casa Fuego</div><div class="rest-desc">Lively Spanish-influenced spot in Menton — wood-fired meats, tapas, and a great terrace atmosphere. Good alternative if plans change.</div></div></div>
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Le Galion</div><div class="rest-desc">Franco-Italian seafood on the Garavan harbour — Brittany lobster, Gillardeau oysters, fresh pasta. Reliable and scenic. Nouveau Port de Menton Garavan.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUN JUN 14 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--blue)"></div>
+        <div class="day-date">Sunday, June 14</div>
+      </div>
+      <div class="day-name">Cap Ferrat <em>& coastal walk</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">🚗</span><div class="item-text">Drive to Cap Ferrat (~40 min from Menton). Walk the coastal path ringing the peninsula — spectacular Belle Époque villas, rocky coves, turquoise water.</div></div>
+          <div class="item"><span class="item-icon">🍽️</span><div class="item-text"><strong>Lunch at Four Seasons Grand-Hôtel du Cap-Ferrat</strong> — poolside terrace. Outstanding food, legendary people-watching, surprisingly reasonable at lunch. Reserve in advance. <span class="badge badge-urgent">Reserve lunch</span></div></div>
+          <div class="item"><span class="item-icon">🏖️</span><div class="item-text">Afternoon — continue the walk or find a spot on the rocks. Easy, relaxed day — no rush.</div></div>
+          <div class="item"><span class="item-icon">☀️</span><div class="item-text"><em>Low-key day by design — long lunch, fresh air, and time to decompress before the busier days ahead.</em></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Dinner — confirmed reservation</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Les Enfants Terribles &nbsp;<span class="badge badge-booked">Booked · 7:30pm</span></div><div class="rest-desc">On Quai Bonaparte by the Jean Cocteau Museum. Mediterranean fish and seafood, colorful presentation, sea views from the terrace. 1 Quai Bonaparte, Menton.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Backup dinner options</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Casa Fuego</div><div class="rest-desc">Lively Spanish-influenced spot — wood-fired meats, tapas, great terrace. Fun alternative if plans shift.</div></div></div>
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Le Galion</div><div class="rest-desc">Franco-Italian seafood on the Garavan harbour — Brittany lobster, oysters, fresh pasta. Scenic and reliable. Nouveau Port de Menton Garavan.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MON JUN 15 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--blue)"></div>
+        <div class="day-date">Monday, June 15</div>
+      </div>
+      <div class="day-name">Walk to Monaco <em>& dinner</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">🚶</span><div class="item-text"><strong>Walk from Menton to Monaco</strong> — the coastal path along the water (~5km, ~1.5 hrs). Flat, scenic, and one of the great free walks on the Riviera. Great views back toward Menton and Italy the whole way.</div></div>
+          <div class="item"><span class="item-icon">🎰</span><div class="item-text">Arrive in Monaco and explore — casino square, Prince's Palace, harbour yachts, F1 circuit streets. <strong>Casino de Monte-Carlo</strong> for a stop before dinner — dress smart.</div></div>
+          <div class="item"><span class="item-icon">🍸</span><div class="item-text">Pre-dinner drinks at a harbour bar before heading to Maya Bay.</div></div>
+          <div class="item"><span class="item-icon">🚂</span><div class="item-text">Train back to Menton after dinner — cheap, frequent, ~10 min. No need to worry about driving.</div></div>
+          <div class="item"><span class="item-icon">☀️</span><div class="item-text"><em>The walk over is the activity — Monaco itself is unhurried. Plenty of time to wander at your own pace before dinner.</em></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">🇲🇨 Dinner in Monaco — confirmed reservation</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Maya Bay &nbsp;<span class="badge badge-booked">Booked · 7:00pm</span></div><div class="rest-desc">Michelin-listed Thai-influenced restaurant in the heart of Monaco. Great atmosphere and terrace. Take the train back to Menton after dinner.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">🇫🇷 Dinner in Menton — backup reservation</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Le Galion &nbsp;<span class="badge badge-booked">Booked · 7:30pm</span></div><div class="rest-desc">Franco-Italian seafood on the Garavan harbour — Brittany lobster, oysters, fresh pasta. Use this if heading back to Menton early instead of staying in Monaco for dinner. Nouveau Port de Menton Garavan.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Backup dinner option</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Avenue 31</div><div class="rest-desc">Stylish Monaco brasserie with a contemporary menu and great people-watching. Good fallback if Maya Bay plans change.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUE JUN 16 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--blue)"></div>
+        <div class="day-date">Tuesday, June 16</div>
+      </div>
+      <div class="day-name">Èze <em>& lunch at Château Eza</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">🏔️</span><div class="item-text"><strong>Drive to Èze</strong> (~30 min from Menton): Medieval village perched at 429m. Arrive mid-morning, wander the stone lanes, and take in the views before lunch.</div></div>
+          <div class="item"><span class="item-icon">☀️</span><div class="item-text"><em>Last full day in Menton — keep it unhurried. Èze in the morning, a long lunch, and a relaxed evening before the drive west tomorrow.</em></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Lunch — confirmed reservation</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Château Eza &nbsp;<span class="badge badge-booked">Booked · 2:00pm</span></div><div class="rest-desc">Perched at the top of Èze village with dramatic clifftop views over the Côte d'Azur. One of the most spectacular lunch settings on the Riviera. Rue de la Pise, Èze Village.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Dinner — confirmed reservation</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Le Bistrot des Jardins &nbsp;<span class="badge badge-booked">Booked · 7:30pm</span></div><div class="rest-desc">Villa garden terrace on Jardin Biovès, Menton. Michelin guide-listed for over a decade. Provençal and Mediterranean classics — braised lamb, grilled John Dory, excellent wine list. 14 Avenue Boyer, Menton.</div></div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Backup dinner option</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">JR Bistronomie</div><div class="rest-desc">Fine dining quality without the Michelin price tag. Contemporary cuisine, strong local following. 11 Rue Trenca, Menton.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- PARKING LOT -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--faint)"></div>
+        <div class="day-date">If time allows</div>
+      </div>
+      <div class="day-name">Parking lot <em>of ideas</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">🏛️</span><div class="item-text"><strong>Villa Rothschild (Museum)</strong> — Belle Époque villa and gardens perched above Menton with sweeping views over the bay. Houses a fine arts museum and rotating exhibitions. A short drive or uphill walk from the old town.</div></div>
+          <div class="item"><span class="item-icon">🥾</span><div class="item-text"><strong>Saint-Agnès Hike</strong> — Medieval hilltop village at 671m, the highest coastal village in Europe. A 4–5 hour round trip from Menton through maquis scrubland with dramatic ridge views. Empty and atmospheric at the top — great spot for lunch before heading back down.</div></div>
+          <div class="item"><span class="item-icon">🌿</span><div class="item-text"><strong>Jardin Botanique Val Rahmeh</strong> — Tropical botanical garden a short walk from the beach. Free on the first Sunday of the month. Great for a slow morning.</div></div>
+          <div class="item"><span class="item-icon">🇮🇹</span><div class="item-text"><strong>Ventimiglia, Italy</strong> — 15 min across the border. Great for a spontaneous half-day — Italian coffee, fresh pasta, and a change of pace.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end menton -->
+  <div id="transit" class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">June 17</div>
+      <div class="section-title">Transit Day — <em>TBD</em></div>
+      <div class="section-desc">Menton to Hyères via the coast · ~3 hrs driving · Stop en route TBD</div>
+    </div>
+
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--accent)"></div>
+        <div class="day-date">Wednesday, June 17</div>
+      </div>
+      <div class="day-name">Drive West — <em>TBD stop en route</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">🚗</span><div class="item-text">Drive from Menton to Hyères via A8 or the Corniche — approximately 2.5–3 hours without stops.</div></div>
+          <div class="item"><span class="item-icon">📍</span><div class="item-text"><em>Stop en route TBD — options include Saint-Tropez, Cassis, or driving straight through and arriving early.</em></div></div>
+          <div class="item"><span class="item-icon">🏨</span><div class="item-text">Check into Hyères accommodation near Carqueiranne village.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HYERES -->
+  <div id="hyeres" class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">June 18–21</div>
+      <div class="section-title">Hyères <em>& the Wedding</em></div>
+      <div class="section-desc">Château Carquiranne · Îles d'Or · Golf · Porquerolles</div>
+    </div>
+
+    <!-- THU JUN 18 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--green)"></div>
+        <div class="day-date">Thursday, June 18</div>
+      </div>
+      <div class="day-name">Split Day <em>& Welcome Party</em></div>
+      <div class="day-body">
+
+        <div class="inner-label">⛵ Matt & Allie</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">⛵</span><div class="item-text">Boat day with the wedding party — details TBD with Olivia's group.</div></div>
+        </div>
+
+        <hr class="inner-divider">
+        <div class="inner-label">⛳ Ryan & Annie</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">⛳</span><div class="item-text"><strong>Golf de Valcros</strong> — La Londe-les-Maures (~20 min from Hyères). Scenic 18-hole course with great views. Carts strongly recommended — hilly and hot in June. <span class="badge badge-urgent">Book tee time</span></div></div>
+          <div class="item"><span class="item-icon">🍽️</span><div class="item-text">Lunch at the Valcros clubhouse.</div></div>
+        </div>
+
+        <hr class="inner-divider">
+        <div class="inner-label">🥂 All four — Evening at Château Carquiranne</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">🍷</span><div class="item-text"><strong>7:00pm</strong> — Optional vineyard tour & wine tasting. <span class="badge badge-urgent">RSVP required</span></div></div>
+          <div class="item"><span class="item-icon">🎉</span><div class="item-text"><strong>7:30pm</strong> — Olivia's welcome party — dinner & drinks.</div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FRI JUN 19 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--green)"></div>
+        <div class="day-date">Friday, June 19</div>
+      </div>
+      <div class="day-name">Free Day — <em>Pick an adventure</em></div>
+      <div class="day-body">
+        <div class="inner-label" style="margin-top:0">TBD — pick one. Confirm Allie's rehearsal dinner situation first.</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">🥾</span><div class="item-text"><strong>Option 1 — Hiking the Giens Peninsula (<a href="https://www.alltrails.com/fr/randonnee/france/var/sentier-du-littoral-est-de-la-peninsule-de-giens" target="_blank">Sentier du Littoral</a>):</strong> Breathtaking coastal hike with stunning Mediterranean views — rugged cliffs and hidden coves. Can start right from the hotel. <em>⚠ Challenging terrain, steep sections, little shade — sturdy shoes, water, and sunscreen essential.</em></div></div>
+          <div class="item"><span class="item-icon">⛵</span><div class="item-text"><strong>Option 2 — Saint-Tropez:</strong> Old town cobblestone streets lined with designer shops, then head to neighbouring Ramatuelle for <a href="https://www.sainttropeztourisme.com/en/sejourner/time-out/beach-restaurants/pampelonne-beaches/" target="_blank">Plage de Pampelonne</a> — a beautiful beach lined with clubs. Top picks: Bagatelle, Club 55, Nikki Beach, and Verde.</div></div>
+          <div class="item"><span class="item-icon">🤿</span><div class="item-text"><strong>Option 3 — Snorkelling or Scuba, Port-Cros National Park:</strong> One of the best snorkelling and diving spots in France. Book a guided snorkel tour or, if certified, a <a href="https://www.europeandiving.com/hyeres/dive-center.html" target="_blank">diving excursion</a> through underwater caves and shipwrecks.</div></div>
+          <div class="item"><span class="item-icon">🏞️</span><div class="item-text"><strong>Option 4 — <a href="https://maps.app.goo.gl/DvmzPRQb4TPDZZPn7" target="_blank">Gorges du Verdon</a>:</strong> Spectacular canyon ~2.5 hrs from Hyères. Turquoise river cutting through towering cliffs — hiking, rock climbing, cliff jumping, or rent a pédalo and cruise through the canyon. Worth the drive.</div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Other ideas — AM or PM</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">🏘️</span><div class="item-text"><strong>Hyères Old Town:</strong> Wander narrow cobblestone streets, <a href="https://maps.app.goo.gl/s4rnDYRjksABzxrW7" target="_blank">Place Massillon</a> with its cafés and boutiques, Villa Noailles art exhibitions, and the Château d'Hyères hilltop ruin with panoramic views. Check <a href="https://hyeres.fr/marches-et-foires/" target="_blank">local markets</a> for fresh cheeses, olives, lavender, and crafts.</div></div>
+          <div class="item"><span class="item-icon">🌸</span><div class="item-text"><strong><a href="https://en.bormeslesmimosas.com/" target="_blank">Bormes-les-Mimosas</a>:</strong> ~30 min from Hyères. Hilltop village with charming flower-covered streets, sea views, art galleries, cafés, and local shops. Known for its bright yellow mimosa flowers.</div></div>
+        </div>
+        <hr class="inner-divider">
+        <div class="inner-label">Dinner — last dinner before wedding</div>
+        <div class="rests">
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">La Petite Galinette</div><div class="rest-desc">Top-rated Provençal bistro — the locals' favourite. Fresh seasonal produce, refined cuisine, terrace seating. Reserve ahead.</div></div></div>
+          <div class="rest"><span>🍽️</span><div class="rest-body"><div class="rest-name">Restaurant Le Pothuau</div><div class="rest-desc">Traditional fish on the small port of Les Salins — bouillabaisse, shellfish, flambéed gambas. Authentic and scenic.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAT JUN 20 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--green)"></div>
+        <div class="day-date">Saturday, June 20</div>
+      </div>
+      <div class="day-name">Wedding Day <em>at Château Carquiranne</em></div>
+      <div class="day-body">
+
+        <div class="inner-label">🌸 Allie — Wedding prep</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">💐</span><div class="item-text">Getting ready for the wedding — details TBD.</div></div>
+        </div>
+
+        <hr class="inner-divider">
+        <div class="inner-label">🏝️ Ryan, Annie & Matt — Daytime</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">⛴️</span><div class="item-text"><strong>Porquerolles Island</strong> — Take the <a href="https://www.provencemed.com/en/hyeres-porquerolles/porquerolles/boats-to-porquerolles/" target="_blank">ferry from La Tour Fondue</a> (~15 min ride). The largest of the Îles d'Or, known for pristine beaches, turquoise waters, and unspoiled landscapes. Ferries depart regularly from the port in Hyères.
+            <div style="margin-top:10px;padding-left:12px;border-left:2px solid var(--faint);display:flex;flex-direction:column;gap:7px;">
+              <div style="font-size:13px;color:var(--charcoal);">🏖️ <strong>Plage Notre-Dame</strong> — Frequently ranked among Europe's best beaches. Soft white sand, crystal-clear water, surrounded by pine trees.</div>
+              <div style="font-size:13px;color:var(--charcoal);">🏖️ <strong>Plage d'Argent</strong> — Family-friendly with shallow, calm waters and a nearby café.</div>
+              <div style="font-size:13px;color:var(--charcoal);">🚲 Rent a bike near the ferry port and explore the trails — stunning views and hidden coves throughout the island.</div>
+              <div style="font-size:13px;color:var(--charcoal);">🍷 <strong>Domaine Perzinsky</strong> — One of the island's vineyards, great for sampling local wines.</div>
+              <div style="font-size:13px;color:var(--charcoal);">🏰 <strong>Fort Sainte-Agathe</strong> — Historic fort with panoramic views and a small museum on the island's history and ecology.</div>
+              <div style="font-size:13px;color:var(--charcoal);">🎨 <strong><a href="https://www.fondationcarmignac.com/en/" target="_blank">Carmignac Foundation</a></strong> — Contemporary art museum set in a beautiful Mediterranean garden.</div>
+              <div style="font-size:13px;color:var(--charcoal);">☕ Grab lunch on the island before heading back for the ferry in time to get ready for the 5pm wedding.</div>
+            </div>
+          </div></div>
+        </div>
+
+        <hr class="inner-divider">
+        <div class="inner-label">💒 All four — Evening</div>
+        <div class="items">
+          <div class="item"><span class="item-icon">💒</span><div class="item-text"><strong>5:00pm — Wedding at Château Carquiranne.</strong> Build in plenty of time to get ready beforehand.</div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUN JUN 21 -->
+    <div class="day">
+      <div class="day-label">
+        <div class="day-dot" style="background:var(--green)"></div>
+        <div class="day-date">Sunday, June 21</div>
+      </div>
+      <div class="day-name">Departure <em>& Father's Day</em></div>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><span class="item-icon">⏰</span><div class="item-text">Leave accommodation ~6:15am for the ~1.5 hr drive to Nice airport (NCE). Arrive by 8:10am.</div></div>
+          <div class="item"><span class="item-icon">✈️</span><div class="item-text"><strong>AA #747</strong> — NCE 10:10am → PHL 1:15pm (local time).</div></div>
+          <div class="item"><span class="item-icon">👨</span><div class="item-text">Father's Day — remember to call home from the road!</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING CHECKLIST -->
+  <div id="booking" class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">Pre-departure</div>
+      <div class="section-title">Booking <em>Checklist</em></div>
+      <div class="section-desc">Click items to mark them done · Ordered by urgency</div>
+    </div>
+
+    <div class="booking-tier">
+      <div class="booking-tier-header">
+        <div class="tier-indicator" style="background:var(--red)"></div>
+        <div class="tier-title" style="color:var(--red)">Book immediately</div>
+      </div>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-box checked" onclick="toggleCheck(this)"></div>
+          <div class="check-text done"><strong>Mirazur — Sat Jun 13, 7:45pm</strong> ✓ Booked. <strong style="color:var(--red);text-decoration:none">⚠ 15-day cancellation policy — deadline May 29th.</strong></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Four Seasons Cap-Ferrat — lunch reservation (Tue Jun 16)</strong> — Poolside terrace books fast in summer. Reserve via the hotel website or call directly.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Villa Genesis early check-in request</strong> — Email the hotel now requesting pre-3pm arrival on June 13 given overnight flight. Reference confirmation #H-86QPXRXRRKB5.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Château Carquiranne welcome party RSVP (Thu Jun 18)</strong> — Confirm attendance and optional vineyard tour at 7:00pm.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-tier">
+      <div class="booking-tier-header">
+        <div class="tier-indicator" style="background:#BA7517"></div>
+        <div class="tier-title" style="color:#BA7517">Book 2–4 weeks out</div>
+      </div>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Golf de Valcros tee time (Thu Jun 18)</strong> — Ryan & Annie while Matt & Allie are on the boat. Call +33 4 94 66 81 02 or book online. Can typically be arranged 2–4 weeks ahead.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Hyères accommodation</strong> — Confirm you have lodging for Jun 17–21 near Carqueiranne.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box checked" onclick="toggleCheck(this)"></div>
+          <div class="check-text done"><strong>Les Enfants Terribles — Sun Jun 14, 7:30pm</strong> ✓ Booked.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box checked" onclick="toggleCheck(this)"></div>
+          <div class="check-text done"><strong>Le Galion — Mon Jun 15, 7:30pm</strong> ✓ Booked.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box checked" onclick="toggleCheck(this)"></div>
+          <div class="check-text done"><strong>Château Eza — Tue Jun 16, 2:00pm</strong> ✓ Booked. Lunch at Èze village.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box checked" onclick="toggleCheck(this)"></div>
+          <div class="check-text done"><strong>Le Bistrot des Jardins — Tue Jun 16, 7:30pm</strong> ✓ Booked.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Decide on Friday (Jun 19) activity</strong> — Top options: Île de Porquerolles (ferry from La Tour Fondue, book tickets), Gorge du Verdon day trip, beach + Bormes-les-Mimosas, or Hyères wine tasting. Confirm once you know Allie's rehearsal dinner situation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-tier">
+      <div class="booking-tier-header">
+        <div class="tier-indicator" style="background:var(--green)"></div>
+        <div class="tier-title" style="color:var(--green)">Before you leave</div>
+      </div>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Rental car</strong> — Confirm size (4 people + luggage), NCE pick-up, and drop-off location (Nice or Hyères area on Jun 21).</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>June 17 departure time</strong> — Leave Menton early enough to spend a good chunk of the afternoon in Saint-Tropez before continuing to Hyères.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Check Olivia's recommendations doc</strong> — She likely has local intel on restaurants and things to do near Carqueiranne.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Notify credit cards</strong> of France travel dates. Confirm no foreign transaction fees on the cards you plan to use.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div class="check-text"><strong>Download offline maps</strong> for Menton and Hyères regions — cell coverage in gorges and rural roads can be spotty.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleCheck(box) {
+  box.classList.toggle('checked');
+  const textEl = box.nextElementSibling;
+  textEl.classList.toggle('done', box.classList.contains('checked'));
+}
+</script>
+</body>
+</html>
